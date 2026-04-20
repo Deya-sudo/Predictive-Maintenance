@@ -1,0 +1,52 @@
+import time
+import random
+
+# هيكل بيانات لمحاكاة حساسات الآلة
+class MachineSensors:
+    def __init__(self):
+        self.temperature = 0.0
+        self.vibration = 0.0
+        self.oil_viscosity = 100.0
+        self.friction_level = 0.0
+        self.static_electricity = 0.0
+        self.operating_hours = 0
+
+    def update_sensors(self):
+        # محاكاة قراءات الحساسات
+        self.temperature = random.uniform(50.0, 110.0)
+        self.vibration = random.uniform(0.1, 5.0)
+        self.oil_viscosity -= random.uniform(0.01, 0.05)
+        self.friction_level = random.uniform(0.0, 1.0)
+        self.static_electricity = random.uniform(0, 100)
+        self.operating_hours += 1
+
+# نظام الرقابة التنبؤي والدوري
+class MaintenanceSystem:
+    def __init__(self, threshold_temp=95.0, service_interval=500):
+        self.threshold_temp = threshold_temp
+        self.service_interval = service_interval
+
+    def check_status(self, sensors):
+        # 1. النظام التنبؤي (بناءً على البيانات الحالية)
+        if sensors.temperature > self.threshold_temp:
+            print(f"[تنبيه تنبؤي] حرارة عالية جداً: {sensors.temperature:.2f}°C! افحص نظام التبريد.")
+        
+        if sensors.vibration > 4.0:
+            print(f"[تنبيه تنبؤي] اهتزاز غير طبيعي: {sensors.vibration:.2f}. احتمالية تآكل في المحامل (Bearings).")
+
+        # 2. النظام الدوري (بناءً على ساعات التشغيل)
+        if sensors.operating_hours % self.service_interval == 0:
+            print(f"[تنبيه دوري] الآلة وصلت لـ {sensors.operating_hours} ساعة. موعد الصيانة المجدولة.")
+
+# تشغيل النظام
+machine = MachineSensors()
+monitor = MaintenanceSystem()
+
+print("بدء مراقبة الآلة...")
+try:
+    for _ in range(10): # محاكاة لـ 10 دورات قراءة
+        machine.update_sensors()
+        monitor.check_status(machine)
+        time.sleep(1)
+except KeyboardInterrupt:
+    print("تم إيقاف المراقبة.")
